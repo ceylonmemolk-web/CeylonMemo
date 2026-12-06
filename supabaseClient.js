@@ -1,0 +1,218 @@
+const SUPABASE_URL ="https://ctuorgdeinasydmbxzvp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY ="sb_publishable_tWSmvcn8IimTp3HTuW7XMA_QYdBD8da";
+
+const supabaseClient =
+  window.supabase &&
+  SUPABASE_PUBLISHABLE_KEY &&
+  !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR_FULL")
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
+
+function isSupabaseReady() {
+  return Boolean(supabaseClient);
+}
+
+async function syncFromSupabase() {
+  if (!isSupabaseReady()) return false;
+
+  try {
+    const [
+      { data: products },
+      { data: orders },
+      { data: verifications },
+      { data: payments },
+      { data: samples },
+      { data: logs },
+      { data: users }
+    ] = await Promise.all([
+      supabaseClient.from("products").select("*").order("id", { ascending: false }),
+      supabaseClient.from("orders").select("*").order("created_at", { ascending: false }),
+      supabaseClient.from("seller_verifications").select("*").order("created_at", { ascending: false }),
+      supabaseClient.from("subscription_payments").select("*").order("created_at", { ascending: false }),
+      supabaseClient.from("sample_submissions").select("*").order("created_at", { ascending: false }),
+      supabaseClient.from("admin_logs").select("*").order("created_at", { ascending: false }),
+      supabaseClient.from("users").select("*")
+    ]);
+
+    if (Array.isArray(products) && products.length) {
+      memoryStore.products = products.map((p) => ({
+        id: p.id,
+        name: p.name,
+        category: p.category,
+        seller: p.seller,
+        sellerEmail: p.seller_email,
+        price: Number(p.price || 0),
+        soldCount: Number(p.sold_count || 0),
+        rating: Number(p.rating || 4.5),
+        image: p.image_url || "",
+        emoji: p.emoji || "🎁",
+        status: p.status || "Pending Approval",
+        desc: p.description || ""
+      }));
+    }
+
+    if (Array.isArray(orders) && orders.length) {
+      memoryStore.orders = orders.map((o) => ({
+        id: o.id,
+        buyerName: o.buyer_name,
+        country: o.country,
+        hotel: o.hotel,
+        room: o.room,
+        checkOut: o.check_out,
+        itemsSummary: o.items_summary,
+        total: Number(o.total || 0).toFixed(2),
+        status: o.status,
+        orderDate: o.order_date
+      }));
+    }
+
+    if (Array.isArray(verifications)) {
+      memoryStore.sellerVerifications = verifications.map((v) => ({
+        id: v.id,
+        sellerEmail: v.seller_email,
+        sellerName: v.seller_name,
+        shopName: v.shop_name,
+        district: v.district,
+        mode: v.mode,
+        docType: v.doc_type,
+        docNumber: v.doc_number,
+        address: v.address,
+        idPhotoUrl: v.id_photo_url || "",
+        status: v.status
+      }));
+    }
+
+    if (Array.isArray(payments)) {
+      memoryStore.subscriptionPayments = payments.map((pay) => ({
+        id: pay.id,
+        sellerEmail: pay.seller_email,
+        shopName: pay.shop_name,
+        planName: pay.plan_name,
+        billingCycle: pay.billing_cycle,
+        amountLabel: pay.amount_label,
+        method: pay.method,
+        refNumber: pay.ref_number,
+        accountLast4: pay.account_last4,
+        status: pay.status
+      }));
+    }
+
+    if (Array.isArray(samples)) {
+      memoryStore.sampleSubmissions = samples.map((s) => ({
+        id: s.id,
+        sellerEmail: s.seller_email,
+        shopName: s.shop_name,
+        itemName: s.item_name,
+        category: s.category,
+        trackingNote: s.tracking_note,
+        status: s.status
+      }));
+    }
+
+    if (Array.isArray(logs)) {
+      memoryStore.adminLogs = logs.map((l) => ({
+        id: l.id,
+        timestamp: l.created_at ? new Date(l.created_at).toLocaleString() : "",
+        dateIso: l.date_iso,
+        actor: l.actor,
+        category: l.category,
+        action: l.action,
+        target: l.target,
+        details: l.details
+      }));
+    }
+
+    if (Array.isArray(users)) {
+      const userMap = {};
+      users.forEach((u) => {
+        userMap[u.email] = {
+          name: u.name,
+          email: u.email,
+          phone: u.phone,
+          role: u.role,
+          country: u.country,
+          hotel: u.hotel,
+          checkIn: u.check_in,
+          checkOut: u.check_out,
+          shopName: u.shop_name,
+          district: u.district,
+          plan: u.plan,
+          billingCycle: u.billing_cycle,
+          subscriptionStatus: u.subscription_status,
+          verificationStatus: u.verification_status
+        };
+      });
+      memoryStore.users = { ...memoryStore.users, ...userMap };
+    }
+
+    if (typeof saveState === "function") saveState();
+    return true;
+  } catch (err) {
+    console.error("Supabase sync error:", err);
+    return false;
+  }
+}
+
+async function uploadMediaToSupabase(file, folder = "uploads") {
+  if (!isSupabaseReady() || !file) return "";
+  const safeName = `${folder}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+  const { error } = await supabaseClient.storage
+    .from("ceylonmemo-media")
+    .upload(safeName, file, { upsert: false });
+
+  if (error) {
+    console.error("Storage upload error:", error);
+    return "";
+  }
+  const { data } = supabaseClient.storage.from("ceylonmemo-media").getPublicUrl(safeName);
+  return data?.publicUrl || "";
+}
+async function saveUserToSupabase(userObj)  {
+  alert("saveUserToSupabase called: " + (userObj ? userObj.email : "no user"));
+
+  if (!isSupabaseReady() || !userObj || !userObj.email) return false;
+
+  try {
+    const payload = {
+      email: userObj.email,
+      name: userObj.name,
+      phone: userObj.phone || null,
+      role: userObj.role,
+      country: userObj.country || null,
+      hotel: userObj.hotel || null,
+      check_in: userObj.checkIn || null,
+      check_out: userObj.checkOut || null,
+      shop_name: userObj.shopName || null,
+      district: userObj.district || null,
+      plan: userObj.plan || null,
+      billing_cycle: userObj.billingCycle || null,
+      subscription_status: userObj.subscriptionStatus || "Pending Selection",
+      verification_status: userObj.verificationStatus || "Unverified"
+    };
+      alert("URL: " + SUPABASE_URL + " | KEY: " + (SUPABASE_PUBLISHABLE_KEY ? SUPABASE_PUBLISHABLE_KEY.slice(0, 12) : "EMPTY"));
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/users`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "Prefer": "return=representation"
+      },
+      body: JSON.stringify(payload)
+            });
+
+    const text = await res.text();
+    alert("HTTP " + res.status + " : " + text);
+
+    if (!res.ok) {
+      console.error("Supabase user save HTTP error:", res.status, text);
+      return false;
+    }
+
+    return true;
+  } catch (err) {
+    console.error("Supabase user save exception:", err);
+    alert("Catch raw: " + JSON.stringify(err) + " | " + String(err));
+    return false;
+  }
+}
