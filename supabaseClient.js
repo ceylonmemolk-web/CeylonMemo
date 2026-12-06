@@ -190,7 +190,8 @@ async function saveUserToSupabase(userObj)  {
       verification_status: userObj.verificationStatus || "Unverified"
     };
       alert("URL: " + SUPABASE_URL + " | KEY: " + (SUPABASE_PUBLISHABLE_KEY ? SUPABASE_PUBLISHABLE_KEY.slice(0, 12) : "EMPTY"));
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/users`, {
+      alert("PAYLOAD: " + JSON.stringify(payload));
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/users`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
