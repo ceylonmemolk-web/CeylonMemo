@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CeylonMemo | Authentic Sri Lankan Souvenirs Delivered to Your Hotel</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @keyframes cmFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cmFloatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .cm-anim-card {
+      animation: cmFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .cm-anim-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+    }
+
+    .cm-float-badge {
+      animation: cmFloatSlow 3.5s ease-in-out infinite;
+    }
+
+    .cm-media-frame {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 55%, #ffedd5 100%);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .cm-media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .cm-anim-card:hover .cm-media-frame img {
+      transform: scale(1.06);
+    }
+
+    .cm-media-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fef08a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      backdrop-filter: blur(4px);
+    }
+
+    .cm-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .cm-photo-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+    }
+
+    .cm-photo-card h3 {
+      margin: 4px 0 6px;
+      font-size: 1.04rem;
+      color: #0f172a;
+    }
+
+    .cm-photo-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.48;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LANDING & PUBLIC SHOWCASE VIEW -->
+  <div id="landingView">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="#" class="logo">Ceylon<span>Memo</span></a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#bestSellersTop">Best Sellers</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#categories">Categories (10)</a>
+          <a href="#gift-boxes">Memory Boxes</a>
+          <a href="#sellers">Sell With Us</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn btn-outline" onclick="openAuthModal('login', 'buyer')">Login</button>
+          <button class="btn btn-primary" onclick="openAuthModal('register', 'buyer')">Register</button>
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text cm-anim-card">
+          <span class="badge cm-float-badge">🏨 Direct-to-Hotel Tourist Delivery Across Sri Lanka</span>
+          <h1>Take Home the True Essence of <span>Sri Lanka</span> — Without the Hassle.</h1>
+          <p>
+            Order authentic roasted cashews, Nuwara Eliya silver tips, traditional masks, batik fashion, and curated memory boxes from verified local artisans—delivered straight to your hotel reception before check-out.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary btn-lg" onclick="openAuthModal('register', 'buyer')">Start Shopping (Tourist)</button>
+            <button class="btn btn-secondary btn-lg" onclick="openAuthModal('register', 'seller')">Open a Seller Shop</button>
+          </div>
+          <div class="trust-bar">
+            <span>✔ Verified Local Vendors</span>
+            <span>✔ Flight-Safe Packaging</span>
+            <span>✔ On-Time Hotel Drop-off</span>
+          </div>
+        </div>
+
+        <div class="hero-card cm-anim-card">
+          <div class="preview-box">
+            <div class="cm-media-frame">
+              <img
+                src="assets/hero-hotel-souvenirs.jpg"
+                alt="Sri Lankan souvenirs packed for hotel delivery"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.4rem;">🧳</div>
+              <span class="cm-media-caption">✨ Hotel Reception Drop-Off</span>
+            </div>
+            <h3>🧳 Your Hotel Delivery Pass</h3>
+            <p class="muted">No street haggling. No wasted travel time.</p>
+            <ul class="checklist">
+              <li><strong>Step 1:</strong> Register as a Buyer with your Hotel &amp; Check-out Date.</li>
+              <li><strong>Step 2:</strong> Browse 10 authentic categories or build a custom Memory Box.</li>
+              <li><strong>Step 3:</strong> Receive sealed, luggage-ready parcels at your hotel front desk.</li>
+            </ul>
+            <div class="disclaimer-mini">
+              🛡 Safe Platform Policy: All transactions stay protected inside CeylonMemo.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP BEST SELLERS & BEST ITEMS (AUTO-RANKED AT TOP) -->
+    <section id="bestSellersTop" class="section" style="padding-top: 32px; padding-bottom: 18px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge cm-float-badge">🔥 Trending &amp; Most Ordered</span>
+          <h2>Best Sellers &amp; Top Items</h2>
+          <p>Automatically ranked right at the top based on orders, sales volume, and traveler ratings.</p>
+        </div>
+        <div id="bestSellersTopGrid" class="cm-showcase-grid"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <h2>How Hotel-Direct Delivery Works</h2>
+          <p>Designed specifically around your Sri Lankan travel itinerary.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card cm-anim-card">
+            <div class="cm-media-frame">
+              <img
+                src="assets/step-hotel-stay.jpg"
+                alt="Hotel check-in and travel itinerary"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">🏨</div>
+              <span class="cm-media-caption">Step 01 • Stay Details</span>
+            </div>
+            <div class="step-num">01</div>
+            <h3>Set Your Stay Details</h3>
+            <p>Select "I am Buyer" during registration and enter your country, hotel check-in, and check-out dates.</p>
+          </div>
+
+          <div class="step-card cm-anim-card" style="animation-delay: 0.08s;">
+            <div class="cm-media-frame">
+              <img
+                src="assets/step-curated-items.jpg"
+                alt="Ceylon tea, spices and handcrafted memory boxes"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">🍵</div>
+              <span class="cm-media-caption">Step 02 • Curated Selection</span>
+            </div>
+            <div class="step-num">02</div>
+            <h3>Shop 10 Authentic Categories</h3>
+            <p>Pick individual items or combine multiple souvenirs into a curated Ceylon Memory Box.</p>
+          </div>
+
+          <div class="step-card cm-anim-card" style="animation-delay: 0.16s;">
+            <div class="cm-media-frame">
+              <img
+                src="assets/step-luggage-ready.jpg"
+                alt="Flight-safe packed souvenirs ready for hotel front desk"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">✈️</div>
+              <span class="cm-media-caption">Step 03 • Front Desk Delivery</span>
+            </div>
+            <div class="step-num">03</div>
+            <h3>Delivered Before Check-Out</h3>
+            <p>Your order is packed securely for international flights and delivered right to your hotel reception.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Categories Section -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Explore All 10 Curated Categories</h2>
+          <p>Handpicked Sri Lankan treasures from regional producers and craftsmen.</p>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Gift Boxes Highlight -->
+    <section id="gift-boxes" class="section bg-dark text-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-gold cm-float-badge">Category #10 • Most Popular for Tourists</span>
+          <h2>Curated Ceylon Memory Boxes</h2>
+          <p>Ready-to-gift souvenir boxes or custom-packed selections tailored for your suitcase.</p>
+        </div>
+        <div class="box-grid">
+          <div class="gift-card cm-anim-card">
+            <div class="cm-media-frame">
+              <img
+                src="assets/box-tea-spice.jpg"
+                alt="The Royal Tea and Spice Box"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">🍵</div>
+              <span class="cm-media-caption">🍵 Tea &amp; Spices</span>
+            </div>
+            <h3>🍵 The Royal Tea &amp; Spice Box</h3>
+            <p>Nuwara Eliya Golden &amp; Silver Tips, True Ceylon Cinnamon quills, Black Pepper &amp; a coconut shell tea spoon.</p>
+            <span class="tag">Luggage-Safe Tin &amp; Kraft Box</span>
+          </div>
+
+          <div class="gift-card cm-anim-card" style="animation-delay: 0.08s;">
+            <div class="cm-media-frame">
+              <img
+                src="assets/box-foodie.jpg"
+                alt="Taste of Ceylon Foodie Box"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">🥜</div>
+              <span class="cm-media-caption">🥜 Sri Lankan Treats</span>
+            </div>
+            <h3>🥜 Taste of Ceylon Foodie Box</h3>
+            <p>Export-grade Roasted Cashews, Dehydrated Tropical Fruits, and sealed jars of traditional Achcharu &amp; Chutney.</p>
+            <span class="tag">Leak-Proof Flight Packaging</span>
+          </div>
+
+          <div class="gift-card cm-anim-card" style="animation-delay: 0.16s;">
+            <div class="cm-media-frame">
+              <img
+                src="assets/box-heritage.jpg"
+                alt="Heritage and Craft Memory Box"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">🎭</div>
+              <span class="cm-media-caption">🎭 Heritage Crafts</span>
+            </div>
+            <h3>🎭 Heritage &amp; Craft Memory Box</h3>
+            <p>Hand-carved miniature wooden mask or puppet, Batik scarf, coconut shell key tag &amp; herbal balm.</p>
+            <span class="tag">Includes Personalized Postcard</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seller Showcase (Subscription Plan Removed from Registration Modal) -->
+    <section id="sellers" class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <h2>Become a Verified CeylonMemo Seller</h2>
+          <p>Register your shop first, then complete verification and choose your subscription plan inside your Seller Workspace.</p>
+        </div>
+
+        <div class="cm-showcase-grid">
+          <div class="cm-photo-card cm-anim-card">
+            <div class="cm-media-frame">
+              <img
+                src="assets/seller-artisans.jpg"
+                alt="Sri Lankan local artisans and craft makers"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">🏪</div>
+              <span class="cm-media-caption">🏪 Local Artisans</span>
+            </div>
+            <h3>Mini, Gold &amp; Diamond Tiers</h3>
+            <p>Manage item quotas, commission rates, and subscription payments directly inside your Seller Workspace.</p>
+          </div>
+
+          <div class="cm-photo-card cm-anim-card" style="animation-delay: 0.08s;">
+            <div class="cm-media-frame">
+              <img
+                src="assets/seller-verification.jpg"
+                alt="Verified shop documents and sample quality review"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">🪪</div>
+              <span class="cm-media-caption">🪪 Admin Verified</span>
+            </div>
+            <h3>Verification &amp; Sample Review</h3>
+            <p>Submit shop verification details and samples for Admin approval so tourists shop with trust.</p>
+          </div>
+
+          <div class="cm-photo-card cm-anim-card" style="animation-delay: 0.16s;">
+            <div class="cm-media-frame">
+              <img
+                src="assets/seller-orders.jpg"
+                alt="Direct hotel order fulfillment and analytics"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:2.2rem;">🏨</div>
+              <span class="cm-media-caption">🏨 Hotel Orders</span>
+            </div>
+            <h3>Direct Hotel Order Flow</h3>
+            <p>Track tourist hotel check-out deliveries, update fulfillment stages, and view sales performance.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <button class="btn btn-primary btn-lg" onclick="openAuthModal('register', 'seller')">Register as a Seller</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <div>
+          <a href="#" class="logo">Ceylon<span>Memo</span></a>
+          <p>Connecting Sri Lankan craftsmanship with global travelers, straight to their hotel doorstep.</p>
+        </div>
+        <div class="footer-note">
+          <p><strong>Platform Safety Notice:</strong> CeylonMemo only protects orders placed and paid through our official platform. We are not responsible for any transactions conducted outside the website.</p>
+          <p class="copyright">© 2026 CeylonMemo Sri Lanka. All rights reserved.</p>
+          <button type="button" class="admin-trigger-btn" onclick="openAdminLoginModal()">🔐 Admin Portal Login</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ROLE WORKSPACE CONTAINER -->
+  <div id="roleWorkspace" class="hidden"></div>
+
+  <!-- BLUE-THEMED AUTH MODAL (Register & Login) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box auth-blue-theme cm-anim-card">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Close modal">&times;</button>
+
+      <div class="auth-header-pill">💙 CeylonMemo Account Access</div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+        <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <h3 class="modal-title">Create Your Account</h3>
+        <p class="modal-subtitle">Admin registration is restricted to the platform owner. Select Buyer or Seller:</p>
+
+        <div class="role-selector">
+          <label class="role-option active" id="labelBuyer">
+            <input type="checkbox" id="roleBuyer" checked onchange="selectRole('buyer')" />
+            <span>🧳 I am Buyer (Tourist)</span>
+          </label>
+          <label class="role-option" id="labelSeller">
+            <input type="checkbox" id="roleSeller" onchange="selectRole('seller')" />
+            <span>🏪 I am Seller (Vendor)</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="regName">Full Name *</label>
+          <input type="text" id="regName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regEmail">Email Address *</label>
+            <input type="email" id="regEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="regPhone">WhatsApp / Phone *</label>
+            <input type="tel" id="regPhone" placeholder="+94 / International" required />
+          </div>
+        </div>
+
+        <!-- BUYER SPECIFIC FIELDS -->
+        <div id="buyerFields">
+          <div class="form-group">
+            <label for="buyerCountry">Home Country *</label>
+            <input type="text" id="buyerCountry" placeholder="e.g., United Kingdom, Germany, India" required />
+          </div>
+          <div class="form-group">
+            <label for="buyerHotel">Current / Upcoming Hotel Name (Optional)</label>
+            <input type="text" id="buyerHotel" placeholder="e.g., Cinnamon Grand Colombo" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkInDate">Hotel Check-In Date *</label>
+              <input type="date" id="checkInDate" required />
+            </div>
+            <div class="form-group">
+              <label for="checkOutDate">Hotel Check-Out Date *</label>
+              <input type="date" id="checkOutDate" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- SELLER SPECIFIC FIELDS (No Subscription Selection Here) -->
+        <div id="sellerFields" class="hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="shopName">Shop Name *</label>
+              <input type="text" id="shopName" placeholder="e.g., Kandy Spice &amp; Craft" />
+            </div>
+            <div class="form-group">
+              <label for="sellerDistrict">District (දිස්ත්‍රික්කය) *</label>
+              <select id="sellerDistrict">
+                <option value="">Select District</option>
+                <option value="Colombo">Colombo</option>
+                <option value="Kandy">Kandy</option>
+                <option value="Galle">Galle</option>
+                <option value="Nuwara Eliya">Nuwara Eliya</option>
+                <option value="Kurunegala">Kurunegala</option>
+                <option value="Matara">Matara</option>
+                <option value="Gampaha">Gampaha</option>
+                <option value="Anuradhapura">Anuradhapura</option>
+                <option value="Badulla">Badulla</option>
+                <option value="Matale">Matale</option>
+                <option value="Ratnapura">Ratnapura</option>
+                <option value="Other">Other District</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" style="font-size: 0.82rem; margin-top: 4px;">
+            After registration, you can complete shop verification and select a subscription package inside your Seller Workspace.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password *</label>
+          <input type="password" id="regPassword" placeholder="Minimum 6 characters" minlength="6" required />
+        </div>
+
+        <div class="disclaimer-box">
+          <label class="disclaimer-label">
+            <input type="checkbox" id="offPlatformAgree" required />
+            <span>
+              I agree to the Terms &amp; Conditions and acknowledge that <strong>CeylonMemo is not responsible or liable for any transactions, payments, or agreements made outside the website.</strong>
+              <br />
+              <small>(වෙබ් අඩවියෙන් පිටත සිදු කරන කිසිදු ගනුදෙනුවක් සඳහා CeylonMemo වගකියනු නොලබන බවට මම එකඟ වෙමි.)</small>
+            </span>
+          </label>
+        </div>
+
+        <div id="regFeedback" class="feedback-msg"></div>
+
+        <button type="submit" class="btn btn-blue btn-full">Create Account</button>
+      </form>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="hidden" onsubmit="handleLogin(event)">
+        <h3 class="modal-title">Welcome Back</h3>
+        <p class="modal-subtitle" id="loginSubtitle">Sign in to your CeylonMemo Buyer or Seller account.</p>
+
+        <div class="role-selector">
+          <label class="role-option active" id="loginLabelBuyer">
+            <input type="checkbox" id="loginRoleBuyer" checked onchange="selectLoginRole('buyer')" />
+            <span>🧳 I am Buyer</span>
+          </label>
+          <label class="role-option" id="loginLabelSeller">
+            <input type="checkbox" id="loginRoleSeller" onchange="selectLoginRole('seller')" />
+            <span>🏪 I am Seller</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="loginEmail">Email Address *</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password *</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+
+        <div id="loginFeedback" class="feedback-msg"></div>
+
+        <button type="submit" class="btn btn-blue btn-full">Login to Workspace</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Load Modular JS Files in Order -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
+  <script src="data.js"></script>
+  <script src="buyer.js"></script>
+  <script src="seller.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
