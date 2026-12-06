@@ -168,8 +168,6 @@ async function uploadMediaToSupabase(file, folder = "uploads") {
   return data?.publicUrl || "";
 }
 async function saveUserToSupabase(userObj)  {
-  alert("saveUserToSupabase called: " + (userObj ? userObj.email : "no user"));
-
   if (!isSupabaseReady() || !userObj || !userObj.email) return false;
 
   try {
@@ -189,8 +187,6 @@ async function saveUserToSupabase(userObj)  {
       subscription_status: userObj.subscriptionStatus || "Pending Selection",
       verification_status: userObj.verificationStatus || "Unverified"
     };
-      alert("URL: " + SUPABASE_URL + " | KEY: " + (SUPABASE_PUBLISHABLE_KEY ? SUPABASE_PUBLISHABLE_KEY.slice(0, 12) : "EMPTY"));
-      alert("PAYLOAD: " + JSON.stringify(payload));
       const res = await fetch(`${SUPABASE_URL}/rest/v1/users`, {
       method: "POST",
       headers: {
@@ -203,8 +199,6 @@ async function saveUserToSupabase(userObj)  {
             });
 
     const text = await res.text();
-    alert("HTTP " + res.status + " : " + text);
-
     if (!res.ok) {
       console.error("Supabase user save HTTP error:", res.status, text);
       return false;
@@ -213,7 +207,6 @@ async function saveUserToSupabase(userObj)  {
     return true;
   } catch (err) {
     console.error("Supabase user save exception:", err);
-    alert("Catch raw: " + JSON.stringify(err) + " | " + String(err));
     return false;
   }
 }
